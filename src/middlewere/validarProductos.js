@@ -27,6 +27,28 @@ const validacionProductos = [
     .withMessage(
       "La categoria no es valida, debe ser Infusiones, Batidos, Dulce o Salado"
     ),
+    body("descripcion_breve")
+    .notEmpty()
+    .withMessage("La descripcion breve es obligatoria")
+    .isString()
+    .withMessage("La descripcion breve debe ser una cadena de texto")
+    .isLength({ min: 5, max: 250 })
+    .withMessage("La descripcion breve debe tener entre 5 y 250 caracteres"),
+    body("descripcion_amplia")
+    .notEmpty()
+    .withMessage("La descripcion amplia es obligatoria")
+    .isString()
+    .withMessage("La descripcion amplia debe ser una cadena de texto")
+    .isLength({ min: 10, max: 500 })
+    .withMessage("La descripcion amplia debe tener entre 10 y 500 caracteres"),
+    body("imagen")
+    .notEmpty()
+    .withMessage("La imagen es obligatoria")
+    .isString()
+    .withMessage("La imagen debe ser una cadena de texto")
+    .matches(/^(https?:\/\/[\da-z\-\.]+\.[a-z]{2,6}(\/[\w\-]*)*\.(jpg|jpeg|png|webp))$/i)
+    .withMessage("La imagen debe ser una URL valida que termine en jpg, jpeg, png o webp"),
+  //luego de todas las validaciones llamo a la funcion que chequea si hubo errores 
   (req, res, next) => resultadoValidacion(req, res, next),
 ];
 
