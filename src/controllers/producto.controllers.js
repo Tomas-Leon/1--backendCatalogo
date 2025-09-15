@@ -1,5 +1,5 @@
-import { validationResult } from "express-validator";
 import Producto from "../models/producto.js";
+
 export const prueba = (req, res) => {
   res.status(200);
   res.send("Este es un mensaje desde el controlador");
@@ -7,13 +7,6 @@ export const prueba = (req, res) => {
 
 export const crearProducto = async (req, res) => {
   try {
-    //console.log(req)
-    const errores = validationResult(req)
-    //errors.isEmpty(): true /false
-    if (!errores.isEmpty()){
-      return res.status(400).json(errores.array())
-    }
-    //1- validar los datos del req.body
     //2- crear el producto en la BD
     const productoNuevo = new Producto(req.body);
     await productoNuevo.save();
