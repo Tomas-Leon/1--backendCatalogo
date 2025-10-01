@@ -24,3 +24,7 @@ export const leerUsuarios = async (req, res) => {
     res.status(500).json({ mensaje: "Error al leer los usuarios" });
   }
 }
+
+export const login = async (req, res) => {
+  try {
+    const usuarioBus
