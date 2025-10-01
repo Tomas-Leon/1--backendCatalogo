@@ -27,4 +27,24 @@ export const leerUsuarios = async (req, res) => {
 
 export const login = async (req, res) => {
   try {
-    const usuarioBus
+    const {email, password} = req.body
+    // 1- VERIFICAR QUE EXISTE UN USIARIO CON EL EMAIL
+    const usuarioBuscado = await Usuario.findOne({email})
+    if (!usuarioBuscado){
+      return res.status(400).json({mensaje: "Credenciales invalidas - email"})
+    }
+  // 2- VERIFICAR QUE LA CONTRASEÑA SEA CORRECTA
+    const passwordEsCorrecta = bcrypt.compareSync(password, usuarioBuscado.password)
+    if (!passwordEsCorrecta){
+      return res.status(400).json({mensaje: "Credenciales invalidas - password"})
+    }
+    // 3- GENERAR UN TOKEN JWT
+    // 4- ENVIAR EL TOKEN AL frontend
+    
+    res.status(200).json({mensaje: "Login correcto"})
+
+    
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ mensaje: "Error al iniciar sesion" });
+  }}
